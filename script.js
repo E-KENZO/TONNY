@@ -196,7 +196,7 @@ async function beginPayment() {
 
   try {
     const response = await fetch(
-      'fetch('https://jn-telegram-api.azhary01966.workers.dev/order-2', 
+      'https://jn-telegram-api.azhary01966.workers.dev/',
       {
         method: 'POST',
         headers: {
@@ -241,9 +241,9 @@ function initBanner() {
   }
 
   const bannerImages = [
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2955',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2954',
-    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2956'
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2465',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2464',
+    'https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2466'
   ];
 
   const dots = Array.from(document.querySelectorAll('.dot'));
