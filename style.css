@@ -1500,3 +1500,111 @@ textarea,
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* =================================
+   TONNY STORE - SUCCESS POPUP
+================================= */
+
+#orderResultModal {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(0, 0, 0, 0.75) !important;
+    z-index: 999999 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 20px !important;
+}
+
+#orderResultModal.show {
+    display: flex !important;
+}
+
+#orderResultModal .order-result-box {
+    width: 100%;
+    max-width: 360px;
+    padding: 30px 22px;
+    background: #ffffff;
+    color: #222222;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+    animation: successPopup 0.35s ease;
+}
+
+#orderResultModal .success-circle {
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 20px;
+}
+
+#orderResultModal .success-circle svg {
+    width: 100%;
+    height: 100%;
+}
+
+#orderResultModal .success-circle circle {
+    fill: #e8f9ee;
+    stroke: #16a34a;
+    stroke-width: 5;
+}
+
+#orderResultModal .success-circle path {
+    fill: none;
+    stroke: #16a34a;
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: successCheck 0.7s ease forwards;
+}
+
+#orderResultModal h2 {
+    color: #16a34a;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+#orderResultModal p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+#orderResultModal button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#orderResultModal button:active {
+    transform: scale(0.96);
+}
+
+@keyframes successPopup {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes successCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+   
