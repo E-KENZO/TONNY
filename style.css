@@ -1434,3 +1434,18 @@ textarea,
 @keyframes drawCheck {
   to { stroke-dashoffset: 0; }
 }
+.order-result-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.order-result-overlay.show {
+  display: flex;
+}
+   
