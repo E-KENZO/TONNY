@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  
 <header class="header">
   <div class="logo">
     <img src="https://res.cloudinary.com/fdvap2mv/image/upload/f_auto,q_auto/2467" alt="TONNY">
@@ -40,7 +41,28 @@
   <img src="assets/icons/telegram.jpeg" alt="Telegram"><span class="online-dot"></span><span class="online-text"></span>
 </a>
 <footer class="site-footer">© 2026 TONNY Roblox Top Up. All Rights Reserved.</footer>
-<script src="script.js"></script>
+<!-- ORDER SUCCESS POPUP -->
+<div id="orderResultModal" class="order-result-overlay">
+  <div class="order-result-box">
+    <div class="success-circle">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44"/>
+        <path d="M28 51 L43 66 L73 35"/>
+      </svg>
+    </div>
+
+    <h2 id="orderResultTitle">ការបញ្ជាទិញជោគជ័យ!</h2>
+
+    <p id="orderResultMessage">
+      ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!
+    </p>
+
+    <button onclick="closeOrderResult()">
+      យល់ព្រម
+    </button>
+  </div>
+</div>
+  <script src="script.js"></script>
 
 <script>
 for(let i=0;i<80;i++){
