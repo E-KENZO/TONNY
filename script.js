@@ -135,9 +135,27 @@ function closePaymentModal() {
 }
 
 function checkOrderStatus(orderId) {
+function showOrderResult(title, message) {
+  document.getElementById('orderResultTitle').textContent = title;
+  document.getElementById('orderResultMessage').textContent = message;
+
+  document.getElementById('orderResultModal')
+    .classList.add('show');
+}
+
+function closeOrderResult() {
+  document.getElementById('orderResultModal')
+    .classList.remove('show');
+}
+
+function checkOrderStatus(orderId) {
   clearInterval(orderCheckTimer);
 
+  let finished = false;
+
   const check = async () => {
+    if (finished) return;
+
     try {
       const response = await fetch(
         'https://jn-telegram-api.azhary01966.workers.dev/status?id=' +
@@ -149,15 +167,27 @@ function checkOrderStatus(orderId) {
 
       if (!response.ok || !result.success) return;
 
-      if (result.status === 'approved') {
+      if (
+        result.status === 'approved' ||
+        result.status === 'cancelled'
+      ) {
+        finished = true;
+        clearInterval(orderCheckTimer);
         closePaymentModal();
-        alert('✅ ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!');
+
+        if (result.status === 'approved') {
+          showOrderResult(
+            'ការបញ្ជាទិញជោគជ័យ!',
+            'ការបញ្ជាទិញរបស់អ្នកត្រូវបានអនុម័តជោគជ័យ!'
+          );
+        } else {
+          showOrderResult(
+            'ការបញ្ជាទិញត្រូវបានបោះបង់',
+            'សូមទាក់ទង Admin ដើម្បីសាកសួរព័ត៌មានបន្ថែម។'
+          );
+        }
       }
 
-      if (result.status === 'cancelled') {
-        closePaymentModal();
-        alert('❌ ការបញ្ជាទិញនេះត្រូវបានបោះបង់។ សូមទាក់ទង Admin។');
-      }
     } catch (error) {
       console.error('Order status check error:', error);
     }
@@ -166,8 +196,6 @@ function checkOrderStatus(orderId) {
   check();
   orderCheckTimer = setInterval(check, 3000);
 }
-
-
 
 async function beginPayment() {
   if (!verifiedRobloxUser) {
