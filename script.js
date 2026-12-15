@@ -134,19 +134,23 @@ function closePaymentModal() {
   clearInterval(orderCheckTimer);
 }
 
-function checkOrderStatus(orderId) {
+
 function showOrderResult(title, message) {
+  const modal = document.getElementById('orderResultModal');
+  if (!modal) return;
+
   document.getElementById('orderResultTitle').textContent = title;
   document.getElementById('orderResultMessage').textContent = message;
 
-  document.getElementById('orderResultModal')
-    .classList.add('show');
+  modal.classList.add('show');
 }
 
 function closeOrderResult() {
   document.getElementById('orderResultModal')
-    .classList.remove('show');
+    ?.classList.remove('show');
 }
+
+window.closeOrderResult = closeOrderResult;
 
 function checkOrderStatus(orderId) {
   clearInterval(orderCheckTimer);
@@ -187,7 +191,6 @@ function checkOrderStatus(orderId) {
           );
         }
       }
-
     } catch (error) {
       console.error('Order status check error:', error);
     }
@@ -196,6 +199,7 @@ function checkOrderStatus(orderId) {
   check();
   orderCheckTimer = setInterval(check, 3000);
 }
+
 
 async function beginPayment() {
   if (!verifiedRobloxUser) {
